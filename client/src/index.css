@@ -1576,3 +1576,166 @@ footer p {
 }
 
 
+/* ===== PREMIUM CAR CARD ===== */
+
+.cars-container .car-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cars-container .car-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 35px rgba(15, 23, 42, 0.12);
+}
+
+.car-card-image {
+  height: 190px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #dbeafe, #eff6ff, #e0e7ff);
+}
+
+.car-image-icon {
+  font-size: 85px;
+  transition: transform 0.3s ease;
+}
+
+.car-card:hover .car-image-icon {
+  transform: scale(1.12);
+}
+
+.car-type-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 7px 13px;
+  color: #ffffff;
+  background: #2563eb;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.car-image-caption {
+  position: absolute;
+  bottom: 13px;
+  right: 15px;
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.car-card-content {
+  padding: 22px;
+}
+
+.car-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.car-brand {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.car-card-heading h2 {
+  color: #0f172a;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.car-card-category {
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.car-card-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 20px 0;
+}
+
+.car-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.car-price span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.car-price strong {
+  color: #2563eb;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.car-price small {
+  color: #64748b;
+  font-size: 12px;
+  margin-left: 3px;
+}
+
+.car-book-button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.car-book-button:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+}
+
+.car-book-button span {
+  margin-left: 5px;
+}
+
+@media (max-width: 600px) {
+  .car-card-content {
+    padding: 18px;
+  }
+
+  .car-card-bottom {
+    align-items: flex-start;
+  }
+
+  .car-book-button {
+    padding: 11px 13px;
+  }
+}
+
+
