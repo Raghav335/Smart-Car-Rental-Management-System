@@ -2139,3 +2139,50 @@ footer p {
   }
 }
 
+
+
+/* ===== APP LAYOUT ===== */
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+}
+
+.not-found-page {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.not-found-page h1 {
+  color: #2563eb;
+  font-size: 75px;
+  font-weight: 900;
+}
+
+.not-found-page h2 {
+  color: #0f172a;
+  margin: 10px 0;
+}
+
+.not-found-page p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.not-found-page a {
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: none;
+}
+
