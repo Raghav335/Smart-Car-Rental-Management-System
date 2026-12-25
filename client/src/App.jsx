@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -17,52 +18,65 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Navbar />
+        <div className="app-layout">
+          <Navbar />
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/cars" element={<Cars />} />
+          <div className="app-main">
+            <Routes>
+              {/* Public Routes */}
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
 
-          {/*Customer*/}
-          <Route
-            path="/cars"
-            element={
-              <ProtectedRoute allowedRoles={["customer"]}>
-                <Cars />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/bookings"
-            element={
-              <ProtectedRoute allowedRoles={["customer"]}>
-                <Bookings />
-              </ProtectedRoute>
-            }
-          />
+              {/* Cars - Public Access */}
+              <Route path="/cars" element={<Cars />} />
 
-          {/*Author*/}
-          <Route
-            path="/author/dashboard"
-            element={
-              <ProtectedRoute allowedRoles={["author"]}>
-                <AuthorDashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/author/cars"
-            element={
-              <ProtectedRoute allowedRoles={["author"]}>
-                <ManageCars />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
+              {/* Customer Routes */}
+              <Route
+                path="/bookings"
+                element={
+                  <ProtectedRoute allowedRoles={["customer"]}>
+                    <Bookings />
+                  </ProtectedRoute>
+                }
+              />
 
-        <Footer />
+              {/* Author Routes */}
+              <Route
+                path="/author/dashboard"
+                element={
+                  <ProtectedRoute allowedRoles={["author"]}>
+                    <AuthorDashboard />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/author/cars"
+                element={
+                  <ProtectedRoute allowedRoles={["author"]}>
+                    <ManageCars />
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* 404 Route */}
+              <Route
+                path="*"
+                element={
+                  <div className="not-found-page">
+                    <h1>404</h1>
+                    <h2>Page Not Found</h2>
+                    <p>The page you are looking for does not exist.</p>
+                    <a href="/">Go to Home</a>
+                  </div>
+                }
+              />
+            </Routes>
+          </div>
+
+          <Footer />
+        </div>
       </BrowserRouter>
     </AuthProvider>
   );
