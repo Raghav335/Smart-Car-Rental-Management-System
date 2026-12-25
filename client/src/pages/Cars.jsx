@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import CarCard from "../components/CarCard";
 
@@ -43,94 +44,76 @@ function Cars() {
   });
 
   return (
-    <div
-      style={{
-        minHeight: "650px",
-        paddingTop: "45px",
-      }}
-    >
-      {/* PAGE HEADER */}
-      <div
-        style={{
-          textAlign: "center",
-          padding: "20px 20px 30px",
-        }}
-      >
-        <p
-          style={{
-            color: "#6366f1",
-            fontWeight: "700",
-            marginBottom: "8px",
-          }}
-        >
-          OUR FLEET
-        </p>
+    <main className="cars-page">
+      <section className="cars-hero">
+        <span className="cars-eyebrow">OUR PREMIUM FLEET</span>
 
-        <h1
-          style={{
-            fontSize: "40px",
-            marginBottom: "12px",
-          }}
-        >
-          Available Cars
+        <h1>
+          Find Your <span>Perfect Ride</span>
         </h1>
 
-        <p
-          style={{
-            color: "#64748b",
-            maxWidth: "600px",
-            margin: "auto",
-            lineHeight: "1.7",
-          }}
-        >
-          Choose the perfect car for your journey.
-          Search and filter our available vehicles below.
+        <p>
+          Explore our collection of comfortable, reliable and
+          stylish vehicles. Your next journey starts here.
         </p>
-      </div>
+      </section>
 
-      {/* SEARCH & FILTER */}
-      <div className="car-filters">
-        <input
-          type="text"
-          placeholder="🔍 Search by car name or brand..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-
-        <select
-          value={type}
-          onChange={(e) => setType(e.target.value)}
-        >
-          <option value="All">All Types</option>
-          <option value="Sedan">Sedan</option>
-          <option value="SUV">SUV</option>
-          <option value="MPV">MPV</option>
-        </select>
-      </div>
-
-      {/* CAR LIST */}
-      <div className="cars-container">
-        {filteredCars.length > 0 ? (
-          filteredCars.map((car) => (
-            <CarCard key={car.id} car={car} />
-          ))
-        ) : (
-          <div
-            style={{
-              gridColumn: "1 / -1",
-              textAlign: "center",
-              padding: "60px 20px",
-              color: "#64748b",
-            }}
-          >
-            <h2>No cars found 🚗</h2>
-            <p style={{ marginTop: "10px" }}>
-              Try another search or select a different car type.
-            </p>
+      <section className="cars-content">
+        <div className="cars-toolbar">
+          <div className="cars-toolbar-heading">
+            <h2>Available Cars</h2>
+            <p>Choose a vehicle that matches your journey.</p>
           </div>
-        )}
-      </div>
-    </div>
+
+          <div className="car-filters">
+            <input
+              type="text"
+              placeholder="🔍 Search car or brand..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+
+            <select
+              value={type}
+              onChange={(e) => setType(e.target.value)}
+            >
+              <option value="All">All Types</option>
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="MPV">MPV</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="cars-results-info">
+          Showing {filteredCars.length} of {cars.length} vehicles
+        </div>
+
+        <div className="cars-container">
+          {filteredCars.length > 0 ? (
+            filteredCars.map((car) => (
+              <CarCard key={car.id} car={car} />
+            ))
+          ) : (
+            <div className="cars-empty">
+              <div className="empty-icon">🚗</div>
+              <h2>No Cars Found</h2>
+              <p>
+                Try another search or select a different car type.
+              </p>
+              <button
+                onClick={() => {
+                  setSearch("");
+                  setType("All");
+                }}
+              >
+                Clear Filters
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+    </main>
   );
 }
 
