@@ -1,3 +1,5 @@
+
+        
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -26,99 +28,94 @@ function Login() {
   };
 
   return (
-    <div
-      style={{
-        minHeight: "650px",
-        padding: "60px 20px",
-        background: "linear-gradient(135deg, #eef2ff, #fdf2f8)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <div style={{ width: "100%", maxWidth: "450px" }}>
-        <div
-          style={{
-            textAlign: "center",
-            marginBottom: "25px",
-          }}
-        >
-          <div
-            style={{
-              fontSize: "45px",
-              marginBottom: "10px",
-            }}
-          >
-            🚗
+    <main className="auth-page">
+      <div className="auth-container">
+        <div className="auth-info-panel">
+          <div className="auth-brand">
+            <span>🚗</span>
+            Smart Car Rental
           </div>
 
-          <h1
-            style={{
-              fontSize: "32px",
-              marginBottom: "8px",
-            }}
-          >
-            Welcome Back
-          </h1>
+          <div className="auth-info-content">
+            <span className="auth-tagline">YOUR JOURNEY, OUR PRIORITY</span>
 
-          <p style={{ color: "#64748b" }}>Login to continue your journey</p>
+            <h1>
+              Every Journey
+              <br />
+              Begins With <span>Us.</span>
+            </h1>
+
+            <p>
+              Discover convenient, comfortable and reliable car
+              rentals. Sign in and get ready for your next adventure.
+            </p>
+
+            <div className="auth-benefits">
+              <div>✓ Easy car booking</div>
+              <div>✓ Comfortable journeys</div>
+              <div>✓ Simple booking management</div>
+            </div>
+          </div>
+
+          <p className="auth-panel-footer">
+            Smart Car Rental Management System
+          </p>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          style={{
-            margin: "0 auto",
-          }}
-        >
-          <div>
-            <label>Email Address</label>
+        <div className="auth-form-panel">
+          <div className="auth-mobile-logo">🚗 Smart Car Rental</div>
 
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+          <div className="auth-heading">
+            <span>WELCOME BACK</span>
+            <h2>Login to your account</h2>
+            <p>Enter your details to continue your journey.</p>
           </div>
 
-          <div>
-            <label>Password</label>
+          <form className="auth-form" onSubmit={handleSubmit}>
+            <div className="auth-input-group">
+              <label htmlFor="login-email">Email Address</label>
+              <input
+                id="login-email"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
 
-            <input
-              type="password"
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
+            <div className="auth-input-group">
+              <label htmlFor="login-password">Password</label>
+              <input
+                id="login-password"
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
 
-          <button type="submit">Login →</button>
+            <button className="auth-submit-button" type="submit">
+              Login to Account <span>→</span>
+            </button>
 
-          <p
-            style={{
-              textAlign: "center",
-              marginTop: "22px",
-              color: "#64748b",
-              fontSize: "14px",
-            }}
-          >
-            Don't have an account?{" "}
-            <Link
-              to="/register"
-              style={{
-                color: "#6366f1",
-                fontWeight: "700",
-              }}
-            >
-              Create Account
-            </Link>
+            <p className="auth-switch-text">
+              Don't have an account?{" "}
+              <Link to="/register">Create Account</Link>
+            </p>
+          </form>
+
+          <p className="auth-security-note">
+            🔒 Your journey starts with a secure sign in.
           </p>
-        </form>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }
 
 export default Login;
+
+          
+         
