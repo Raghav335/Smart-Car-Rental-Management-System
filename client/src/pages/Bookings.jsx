@@ -1,98 +1,55 @@
+
+        
+         
 import { Link } from "react-router-dom";
 import ProtectedRoute from "../components/ProtectedRoute";
 
 function BookingsContent() {
   return (
-    <div
-      style={{
-        minHeight: "650px",
-        padding: "60px 6%",
-        background:
-          "linear-gradient(135deg, #eef2ff, #f8fafc)",
-      }}
-    >
-      {/* HEADER */}
-      <div
-        style={{
-          textAlign: "center",
-          marginBottom: "45px",
-        }}
-      >
-        <p
-          style={{
-            color: "#6366f1",
-            fontWeight: "700",
-            marginBottom: "8px",
-          }}
-        >
+    <main className="bookings-page">
+      <section className="bookings-hero">
+        <span className="bookings-eyebrow">
           CUSTOMER DASHBOARD
-        </p>
+        </span>
 
-        <h1
-          style={{
-            fontSize: "40px",
-            marginBottom: "12px",
-          }}
-        >
-          My Bookings
+        <h1>
+          My <span>Bookings</span>
         </h1>
 
-        <p style={{ color: "#64748b" }}>
-          Manage and view your car rental bookings.
+        <p>
+          Manage your reservations and keep track of your journeys.
         </p>
-      </div>
+      </section>
 
-      {/* EMPTY BOOKING CARD */}
-      <div
-        style={{
-          maxWidth: "700px",
-          margin: "0 auto",
-          padding: "55px 30px",
-          background: "white",
-          borderRadius: "20px",
-          border: "1px solid #e0e7ff",
-          boxShadow:
-            "0 15px 40px rgba(30, 41, 59, 0.08)",
-          textAlign: "center",
-        }}
-      >
-        <div
-          style={{
-            fontSize: "65px",
-            marginBottom: "20px",
-          }}
-        >
-          📋
+      <section className="bookings-content">
+        <div className="booking-empty-card">
+          <div className="booking-icon-wrapper">
+            <span>📋</span>
+          </div>
+
+          <span className="booking-status-label">
+            YOUR JOURNEY STARTS HERE
+          </span>
+
+          <h2>No Bookings Yet</h2>
+
+          <p>
+            You haven't made any car rental bookings yet.
+            Explore our collection of vehicles and find the
+            perfect ride for your next journey.
+          </p>
+
+          <Link to="/cars" className="booking-browse-button">
+            Browse Available Cars <span>→</span>
+          </Link>
         </div>
 
-        <h2
-          style={{
-            marginBottom: "12px",
-            color: "#172033",
-          }}
-        >
-          No Bookings Yet
-        </h2>
-
-        <p
-          style={{
-            color: "#64748b",
-            maxWidth: "500px",
-            margin: "0 auto 28px",
-            lineHeight: "1.7",
-          }}
-        >
-          You haven't made any car rental bookings yet.
-          Browse our cars and choose one for your next journey.
-        </p>
-
-        <Link to="/cars">
-          <button>
-            Browse Cars →
-          </button>
-        </Link>
-      </div>
-    </div>
+        <div className="booking-help-text">
+          <span>💡</span>
+          Need a car? Explore our available vehicles to get started.
+        </div>
+      </section>
+    </main>
   );
 }
 
