@@ -1889,3 +1889,253 @@ footer p {
   }
 }
 
+
+
+
+
+/* ===== PREMIUM AUTHENTICATION PAGES ===== */
+
+.auth-page {
+  min-height: 750px;
+  padding: 55px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+}
+
+.auth-info-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 38px;
+  background: linear-gradient(145deg, #0b1220, #142b50);
+  color: #ffffff;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.auth-brand span {
+  font-size: 28px;
+}
+
+.auth-info-content {
+  margin: 55px 0;
+}
+
+.auth-tagline {
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.auth-info-content h1 {
+  margin: 20px 0;
+  color: #ffffff;
+  font-size: clamp(32px, 4vw, 45px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.auth-info-content h1 span {
+  color: #60a5fa;
+}
+
+.auth-info-content > p {
+  max-width: 380px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.auth-benefits {
+  display: grid;
+  gap: 15px;
+  margin-top: 30px;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.auth-panel-footer {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.auth-form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 55px 45px;
+}
+
+.auth-heading {
+  margin-bottom: 32px;
+}
+
+.auth-heading > span {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.auth-heading h2 {
+  margin: 12px 0;
+  color: #0f172a;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.auth-heading p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.auth-input-group {
+  margin-bottom: 22px;
+}
+
+.auth-input-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.auth-input-group input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.auth-input-group input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.auth-submit-button {
+  width: 100%;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.auth-submit-button:hover {
+  background: #1e40af;
+  transform: translateY(-2px);
+}
+
+.auth-switch-text {
+  margin-top: 25px;
+  color: #64748b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.auth-switch-text a {
+  color: #2563eb;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.auth-switch-text a:hover {
+  text-decoration: underline;
+}
+
+.auth-security-note {
+  margin-top: 35px;
+  color: #94a3b8;
+  font-size: 11px;
+  text-align: center;
+}
+
+.auth-mobile-logo {
+  display: none;
+}
+
+@media (max-width: 750px) {
+  .auth-page {
+    padding: 30px 15px;
+  }
+
+  .auth-container {
+    max-width: 480px;
+    grid-template-columns: 1fr;
+  }
+
+  .auth-info-panel {
+    display: none;
+  }
+
+  .auth-mobile-logo {
+    display: block;
+    margin-bottom: 35px;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .auth-form-panel {
+    padding: 40px 25px;
+  }
+
+  .auth-heading h2 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-form-panel {
+    padding: 35px 18px;
+  }
+}
+
